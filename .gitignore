@@ -1,0 +1,15 @@
+# Node
+node_modules/
+
+# Secret settings (passwords, keys)
+.env
+
+# Python
+venv/
+__pycache__/
+
+# Huge data files 
+data/
+
+# Mac
+.DS_Store
