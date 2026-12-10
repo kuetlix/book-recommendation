@@ -4,7 +4,7 @@ node_modules/
 # Secret settings (passwords, keys)
 .env
 
-# Python
+# Python virtual environment: project-specific isolation, same behavior on another computer
 venv/
 __pycache__/
 
