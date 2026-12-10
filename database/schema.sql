@@ -15,3 +15,18 @@ CREATE TABLE users(
     created_at TIMESTAMPTZ DEFAULT NOW() --TIMESTAMP WITH TIME ZONE
 );
 
+--2)Books:Goodbooks-10k dataset but 3k of them are used in the project
+CREATE TABLE books(
+    id                        SERIAL PRIMARY KEY,--primary key for the table
+    goodreads_book_id         INTEGER UNIQUE,
+    title                     TEXT NOT NULL,
+    authors                   TEXT NOT NULL,
+    original_publication_year INTEGER,
+    language                  TEXT,
+    isbn                      TEXT,
+    average_rating            NUMERIC(3,2) NOT NULL DEFAULT 0,
+    ratings_count             INTEGER      NOT NULL DEFAULT 0,
+    reviews_count             INTEGER      NOT NULL DEFAULT 0,
+    tags                      TEXT[]       NOT NULL DEFAULT '{}',--array of tags for the book {'fantasy','favorites','owned,young-adult','classics'}
+    similar_books             JSONB        NOT NULL DEFAULT '[]'
+);
