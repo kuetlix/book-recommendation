@@ -112,3 +112,24 @@ with psycopg.connect(DB_URL) as conn:
             book_rows,
         )
 print("books inserted:", len(book_rows))
+
+# ---- Map CSV book ids -> our database book ids ----
+with psycopg.connect(DB_URL) as conn:
+    with conn.cursor() as cur:
+        cur.execute("SELECT goodreads_book_id, id FROM books")
+        gr_to_db = dict(cur.fetchall())          # {goodreads id: our id}
+
+csv_to_gr = dict(zip(top_books["id"], top_books["book_id"]))   # {csv id: goodreads id}
+csv_to_db = {csv_id: gr_to_db[gr] for csv_id, gr in csv_to_gr.items()}
+
+top_ratings = top_ratings.copy()
+top_ratings["db_book_id"] = top_ratings["book_id"].map(csv_to_db)
+print("unmapped ratings:", top_ratings["db_book_id"].isna().sum())
+
+# ---- Bulk-load the ratings ----
+with psycopg.connect(DB_URL) as conn:
+    with conn.cursor() as cur:
+        with cur.copy("COPY ratings (seed_user_id, book_id, rating) FROM STDIN") as copy:
+            for row in top_ratings[["user_id", "db_book_id", "rating"]].itertuples(index=False):
+                copy.write_row((int(row.user_id), int(row.db_book_id), int(row.rating)))
+print("ratings inserted:", len(top_ratings))
