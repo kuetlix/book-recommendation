@@ -6,6 +6,7 @@ import booksRouter from "./routes/books.js";
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
 import authRouter from "./routes/auth.js";
 import ratingsRouter from "./routes/ratings.js";
+import reviewsRouter from "./routes/reviews.js";
 
 const app = express();
 app.use(cors());
@@ -24,6 +25,7 @@ app.get("/api/health", async (req, res, next) => {
 app.use("/api/books", booksRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/ratings", ratingsRouter);
+app.use("/api", reviewsRouter);
 app.use(notFound);
 app.use(errorHandler);
 
