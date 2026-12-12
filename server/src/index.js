@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import pool from "./db.js";
+import booksRouter from "./routes/books.js";
 
 const app = express();
 app.use(cors());
@@ -15,6 +16,8 @@ app.get("/api/health", async (req, res, next) => {
     next(err);
   }
 });
+
+app.use("/api/books", booksRouter);
 
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => console.log(`API running on port ${PORT}`));
