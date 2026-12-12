@@ -1,0 +1,20 @@
+import "dotenv/config";
+import express from "express";
+import cors from "cors";
+import pool from "./db.js";
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+app.get("/api/health", async (req, res, next) => {
+  try {
+    const { rows } = await pool.query("SELECT COUNT(*) AS books FROM books");
+    res.json({ status: "ok", books: Number(rows[0].books) });
+  } catch (err) {
+    next(err);
+  }
+});
+
+const PORT = process.env.PORT || 4000;
+app.listen(PORT, () => console.log(`API running on port ${PORT}`));
