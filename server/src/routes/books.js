@@ -85,4 +85,49 @@ router.get("/", async (req, res, next) => {
   }
 });
 
+// GET /api/books/:id  -> book details + similar books
+router.get("/:id", async (req, res, next) => {
+  try {
+    const id = parseInt(req.params.id);
+    if (Number.isNaN(id)) {
+      return res.status(400).json({ error: "Book id must be a number" });
+    }
+
+    const result = await pool.query(
+      `SELECT id, title, authors, original_publication_year, isbn, language, tags,
+              average_rating::float AS average_rating, ratings_count, reviews_count,
+              similar_books
+       FROM books WHERE id = $1`,
+      [id]
+    );
+    if (result.rows.length === 0) {
+      return res.status(404).json({ error: "Book not found" });
+    }
+
+    const { similar_books, ...book } = result.rows[0];
+
+    // similar_books looks like [{"book_id": 42, "score": 0.81}, ...]
+    const similarList = similar_books.slice(0, 10);
+    let similarBooks = [];
+    if (similarList.length > 0) {
+      const similarResult = await pool.query(
+        `SELECT id, title, authors, isbn, average_rating::float AS average_rating
+         FROM books WHERE id = ANY($1)`,
+        [similarList.map((s) => s.book_id)]
+      );
+      const byId = new Map(similarResult.rows.map((b) => [b.id, b]));
+      similarBooks = similarList
+        .filter((s) => byId.has(s.book_id))
+        .map((s) => {
+          const b = byId.get(s.book_id);
+          return { ...b, coverUrl: coverUrl(b.isbn), score: s.score };
+        });
+    }
+
+    res.json({ ...book, coverUrl: coverUrl(book.isbn), similarBooks });
+  } catch (err) {
+    next(err);
+  }
+});
+
 export default router;
