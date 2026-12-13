@@ -184,3 +184,52 @@ body {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.filter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.filter-bar input,
+.filter-bar select {
+  padding: 9px;
+  font-size: 0.95rem;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-actions button {
+  flex: 1;
+  padding: 9px;
+  color: #fff;
+  background: #2563eb;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filter-actions button.secondary {
+  color: #374151;
+  background: #e5e7eb;
+}
+
+.filter-error {
+  grid-column: 1 / -1;
+}
+
+.result-count {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
