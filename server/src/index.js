@@ -8,6 +8,7 @@ import authRouter from "./routes/auth.js";
 import ratingsRouter from "./routes/ratings.js";
 import reviewsRouter from "./routes/reviews.js";
 import usersRouter from "./routes/users.js";
+import recommendationsRouter from "./routes/recommendations.js";
 
 const app = express();
 app.use(cors());
@@ -28,6 +29,7 @@ app.use("/api/auth", authRouter);
 app.use("/api/ratings", ratingsRouter);
 app.use("/api", reviewsRouter);
 app.use("/api/users", usersRouter);
+app.use("/api/recommendations", recommendationsRouter);
 app.use(notFound);
 app.use(errorHandler);
 

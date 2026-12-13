@@ -1,6 +1,7 @@
 import { Router } from "express";
 import pool from "../db.js";
 import requireAuth from "../middleware/auth.js";
+import { refreshRecommendations } from "../services/recommender.js";
 
 const router = Router();
 
@@ -57,6 +58,8 @@ router.post("/", async (req, res, next) => {
     );
 
     await updateBookStats(bookId);
+        await updateBookStats(bookId);
+    await refreshRecommendations(req.user.id).catch(console.error);
     res.status(201).json(result.rows[0]);
   } catch (err) {
     if (err.code === "23505") {
@@ -91,6 +94,8 @@ router.put("/:id", async (req, res, next) => {
     }
 
     await updateBookStats(result.rows[0].bookId);
+        await updateBookStats(result.rows[0].bookId);
+    await refreshRecommendations(req.user.id).catch(console.error);
     res.json(result.rows[0]);
   } catch (err) {
     next(err);
@@ -115,6 +120,8 @@ router.delete("/:id", async (req, res, next) => {
     }
 
     await updateBookStats(result.rows[0].book_id);
+        await updateBookStats(result.rows[0].book_id);
+    await refreshRecommendations(req.user.id).catch(console.error);
     res.status(204).end();
   } catch (err) {
     next(err);
