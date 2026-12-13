@@ -233,3 +233,87 @@ body {
   color: #6b7280;
   font-size: 0.9rem;
 }
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.book-detail {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.book-detail img,
+.book-detail .book-cover-placeholder {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: #e5e7eb;
+  border-radius: 8px;
+}
+
+.book-info h2 {
+  margin-top: 0;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.tag {
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  background: #e5e7eb;
+  border-radius: 999px;
+}
+
+.rating-input {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stars .star {
+  padding: 0 2px;
+  font-size: 2rem;
+  line-height: 1;
+  color: #d1d5db;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.stars .star.filled {
+  color: #f59e0b;
+}
+
+.stars .star:disabled {
+  cursor: not-allowed;
+}
+
+.link-button {
+  padding: 0;
+  color: #2563eb;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .book-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .book-detail img,
+  .book-detail .book-cover-placeholder {
+    max-width: 220px;
+  }
+}
