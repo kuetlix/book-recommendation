@@ -4,13 +4,11 @@ import requireAuth from "../middleware/auth.js";
 
 const router = Router();
 
-// Recalculate reviews_count of one book
-async function updateReviewCount(bookId) {
+// Change reviews_count of one book by +1 or -1 (keeps the numbers loaded from the dataset)
+async function changeReviewCount(bookId, change) {
   await pool.query(
-    `UPDATE books
-     SET reviews_count = (SELECT COUNT(*) FROM reviews WHERE book_id = $1)
-     WHERE id = $1`,
-    [bookId]
+    "UPDATE books SET reviews_count = GREATEST(reviews_count + $2, 0) WHERE id = $1",
+    [bookId, change]
   );
 }
 
