@@ -1,5 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
+import BooksPage from "./pages/BooksPage";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 
@@ -9,7 +10,7 @@ function App() {
       <Navbar />
       <main className="container">
         <Routes>
-          <Route path="/" element={<h2>Books page (coming soon)</h2>} />
+          <Route path="/" element={<BooksPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
         </Routes>
