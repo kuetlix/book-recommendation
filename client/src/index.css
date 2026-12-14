@@ -317,3 +317,56 @@ body {
     max-width: 220px;
   }
 }
+
+.review-form textarea {
+  width: 100%;
+  padding: 0.6rem;
+  font: inherit;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.review-form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+.char-count {
+  font-size: 0.85rem;
+  color: #777;
+}
+.error-text {
+  color: #c0392b;
+  margin: 0.4rem 0 0;
+}
+
+.reviews {
+  margin-top: 2rem;
+}
+.review-list {
+  list-style: none;
+  padding: 0;
+}
+.review-item {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #eee;
+}
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
+}
+.review-date {
+  color: #777;
+  font-size: 0.85rem;
+}
+.review-text {
+  margin: 0.3rem 0;
+  white-space: pre-wrap;
+}
+.review-actions {
+  display: flex;
+  gap: 0.8rem;
+}

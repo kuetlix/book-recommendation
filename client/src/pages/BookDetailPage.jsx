@@ -4,6 +4,7 @@ import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
 import BookList from "../components/BookList";
 import RatingInput from "../components/RatingInput";
+import ReviewList from "../components/ReviewList";
 
 function BookDetailPage() {
   const { id } = useParams();
@@ -142,6 +143,8 @@ function BookDetailPage() {
           <BookList books={book.similarBooks} />
         </section>
       )}
+
+      <ReviewList bookId={Number(id)} />
     </div>
   );
 }
