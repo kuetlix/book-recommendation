@@ -115,3 +115,30 @@ npm run dev               # http://localhost:5173
 - `.env` files are never committed; only `.env.example` with placeholders.
 - All SQL uses parameterized queries; sort columns are whitelisted.
 - Passwords are hashed with bcrypt; sessions use signed JWTs.
+
+## Model evaluation and data-structure comparison
+
+**F1 score.** F1 is the harmonic mean of precision and recall: F1 = 2 · P · R / (P + R).
+With Precision@10 = 0.0931 and Recall@10 = 0.2563 the model gets **F1@10 ≈ 0.137**.
+This is computed from the two averaged metrics, not as the average of per-user F1 values.
+
+**Relational table vs. JSON documents.** `ml/benchmark.py` stores the same ratings two ways
+and times typical operations. The document copy (one JSONB document per user,
+`{"book_id": rating}`) is built in a temporary table; the real tables are only read.
+Measured on a MacBook Pro with a local PostgreSQL 16.16 (299,346 ratings, 18,360 users,
+median of 3 to 20 runs):
+
+| Operation | Relational | JSONB documents |
+|---|---|---|
+| Load all ratings for training | 139 ms | 173 ms |
+| All ratings of one user | 0.10 ms | 0.06 ms |
+| Average rating of one book | 0.04 ms | 1.79 ms (0.28 ms with a GIN index) |
+| Size on disk (table and indexes) | 37.4 MB | 6.7 MB |
+
+Reading: documents are slightly faster for "everything about one user" and much smaller,
+but any book-level question has to look inside every document (about 45 times slower
+without an index, about 7 times slower with a GIN index). The site needs both user and book
+queries, joins with `books` and `reviews`, and constraints (foreign keys, unique ratings,
+1-5 check), so the relational design was kept. Loading all ratings for training was about
+20% faster from the relational table. Write and update costs were not measured.
+Run it yourself: `python ml/benchmark.py`.
