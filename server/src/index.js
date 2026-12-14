@@ -12,7 +12,11 @@ import recommendationsRouter from "./routes/recommendations.js";
 import modelRouter from "./routes/model.js";
 
 const app = express();
-app.use(cors());
+
+// In production only the front-end address (CORS_ORIGIN) may call the API
+const corsOrigin = process.env.CORS_ORIGIN;
+app.use(cors(corsOrigin ? { origin: corsOrigin.split(",") } : undefined));
+
 app.use(express.json());
 
 app.get("/api/health", async (req, res, next) => {
