@@ -444,3 +444,16 @@ body {
   text-align: left;
   border-bottom: 1px solid #eee;
 }
+
+.profile-list {
+  list-style: none;
+  padding: 0;
+}
+.profile-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #eee;
+}
+.profile-stars {
+  margin-left: 0.8rem;
+  color: #f5a623;
+}
