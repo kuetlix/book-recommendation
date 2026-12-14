@@ -59,7 +59,7 @@ router.post("/books/:id/reviews", requireAuth, async (req, res, next) => {
       [req.user.id, bookId, text]
     );
 
-    await updateReviewCount(bookId);
+    await changeReviewCount(bookId, 1);
     res.status(201).json(result.rows[0]);
   } catch (err) {
     // 23503 = foreign key violation (book does not exist)
@@ -121,7 +121,7 @@ router.delete("/reviews/:id", requireAuth, async (req, res, next) => {
       return res.status(404).json({ error: "Review not found" });
     }
 
-    await updateReviewCount(result.rows[0].book_id);
+    await changeReviewCount(result.rows[0].book_id, -1);
     res.status(204).end();
   } catch (err) {
     next(err);
