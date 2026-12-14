@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import api from "../api/axios";
 import RecommendationList from "../components/RecommendationList";
 
@@ -23,14 +24,19 @@ function RecommendedPage() {
   return (
     <div>
       <h2>Recommended for You</h2>
+
       {data.type === "starter" ? (
-        <p>
-          These are the most popular books. Rate some books and your personal
-          recommendations will appear here.
-        </p>
+        <div className="starter-box">
+          <strong>New here? No ratings yet.</strong>
+          <p>We show the most popular books for now.</p>
+          <p>
+            <Link to="/">Rate a few books</Link> to get personal recommendations.
+          </p>
+        </div>
       ) : (
         <p>Based on your ratings, you may like these books.</p>
       )}
+
       <RecommendationList books={data.recommendations} type={data.type} />
     </div>
   );

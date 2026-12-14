@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 function RecommendationCard({ book, showMatch }) {
   const [imageFailed, setImageFailed] = useState(false);
   const showImage = book.coverUrl && !imageFailed;
+  const match = book.match === null ? null : Math.round(book.match);
 
   return (
     <Link to={`/books/${book.id}`} className="rec-card">
@@ -15,8 +16,14 @@ function RecommendationCard({ book, showMatch }) {
       <h3>{book.title}</h3>
       <p className="book-authors">{book.authors}</p>
       <p className="book-rating">★ {Number(book.average_rating).toFixed(2)}</p>
-      {showMatch && book.match !== null && (
-        <span className="match-badge">{Math.round(book.match)}% match</span>
+
+      {showMatch && match !== null && (
+        <div className="match">
+          <span className="match-label">Match {match}%</span>
+          <div className="match-bar">
+            <div className="match-fill" style={{ width: `${match}%` }} />
+          </div>
+        </div>
       )}
     </Link>
   );

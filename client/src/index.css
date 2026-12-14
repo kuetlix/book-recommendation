@@ -506,3 +506,33 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+.match {
+  margin-top: 0.5rem;
+}
+.match-label {
+  font-size: 0.85rem;
+  color: #1f4d2b;
+  font-weight: 600;
+}
+.match-bar {
+  height: 8px;
+  margin-top: 0.2rem;
+  background: #cfe3c4;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.match-fill {
+  height: 100%;
+  background: #1f4d2b;
+}
+.starter-box {
+  margin: 1rem 0;
+  padding: 1rem;
+  text-align: center;
+  background: #e7dac0;
+  border-radius: 10px;
+}
+.starter-box p {
+  margin: 0.3rem 0;
+}
