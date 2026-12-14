@@ -31,7 +31,7 @@ Full definition: [`database/schema.sql`](database/schema.sql).
 
 ## Machine learning model
 
-- **Algorithm:** item-based collaborative filtering with cosine similarity; the top 50 similar books of every book are stored in `recommendations`.
+- **Algorithm:** item-based collaborative filtering with cosine similarity; the top 50 similar books of every book are stored in `books.similar_books`.
 - **Split:** 80% train / 20% test (239,516 / 59,827 ratings). A rating of 4 or higher means "liked".
 - **Metrics (Precision@10 / Recall@10):** 0.0931 / 0.2563 (8,550 evaluated users). Each run is saved in `model_runs` and shown on the *Model Performance* page.
 - **Dataset:** Kaggle *Goodbooks-10k*. The file has 981,756 ratings for 10,000 books; the project uses the 3,000 most-rated books, which gives 299,343 ratings from 18,357 users.
