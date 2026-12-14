@@ -457,3 +457,52 @@ body {
   margin-left: 0.8rem;
   color: #f5a623;
 }
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+.profile-header h2,
+.profile-header p {
+  margin: 0;
+}
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #8e44ad;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.profile-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.profile-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.profile-list .review-text,
+.profile-list form {
+  flex-basis: 100%;
+}
+.logout-button {
+  margin-top: 1.5rem;
+}
+@media (max-width: 600px) {
+  .profile-columns {
+    grid-template-columns: 1fr;
+  }
+}
