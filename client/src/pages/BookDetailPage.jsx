@@ -137,14 +137,14 @@ function BookDetailPage() {
         </div>
       </div>
 
+      <ReviewList bookId={Number(id)} />
+
       {book.similarBooks.length > 0 && (
         <section>
           <h3>Similar books</h3>
           <BookList books={book.similarBooks} />
         </section>
       )}
-
-      <ReviewList bookId={Number(id)} />
     </div>
   );
 }
