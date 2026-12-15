@@ -142,3 +142,33 @@ queries, joins with `books` and `reviews`, and constraints (foreign keys, unique
 1-5 check), so the relational design was kept. Loading all ratings for training was about
 20% faster from the relational table. Write and update costs were not measured.
 Run it yourself: `python ml/benchmark.py`.
+
+### Optional: PostgreSQL in Docker
+
+Instead of installing PostgreSQL locally, the database can run in a Docker container
+(tested with Docker 28.3.2). The schema is loaded automatically the first time the
+container starts. The container uses port 5433 on the host, so it does not clash with
+a local PostgreSQL on port 5432.
+
+```bash
+docker compose up -d        # start PostgreSQL 16 (container: bookrec-db)
+docker compose ps           # check that the container is running
+docker exec -it bookrec-db psql -U bookrec -d bookrec -c "\dt"   # list the tables
+```
+
+Load the data and train the model against the Docker database (step 3 above, with a different `DATABASE_URL`):
+
+```bash
+export DATABASE_URL="postgresql://bookrec:bookrec@localhost:5433/bookrec"
+source ml/venv/bin/activate
+python ml/seed.py
+python ml/train.py
+```
+
+To let the API use this database, set the same `DATABASE_URL` in `server/.env`.
+The user and password (`bookrec`) are for local development only.
+
+```bash
+docker compose down         # stop the container (the data is kept)
+docker compose down -v      # stop and DELETE the data
+```

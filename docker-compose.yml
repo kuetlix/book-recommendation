@@ -1,0 +1,18 @@
+# PostgreSQL 16 for the Book Recommendation project (local development only).
+# The schema is loaded automatically the first time the container starts.
+services:
+  db:
+    image: postgres:16
+    container_name: bookrec-db
+    environment:
+      POSTGRES_USER: bookrec
+      POSTGRES_PASSWORD: bookrec
+      POSTGRES_DB: bookrec
+    ports:
+      - "5433:5432"   # 5433 on the host, so it does not clash with a local PostgreSQL on 5432
+    volumes:
+      - bookrec_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+volumes:
+  bookrec_data:
