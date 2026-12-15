@@ -1,5 +1,5 @@
-# PostgreSQL 16 for the Book Recommendation project (local development only).
-# The schema is loaded automatically the first time the container starts.
+# Book Recommendation: PostgreSQL + API + client + Adminer (local development only).
+# Needs server/.env (copy server/.env.example). DATABASE_URL below overrides the one in that file.
 services:
   db:
     image: postgres:16
@@ -9,10 +9,51 @@ services:
       POSTGRES_PASSWORD: bookrec
       POSTGRES_DB: bookrec
     ports:
-      - "5433:5432"   # 5433 on the host, so it does not clash with a local PostgreSQL on 5432
+      - "127.0.0.1:5433:5432"   # 5433 on the host, so it does not clash with a local PostgreSQL on 5432
     volumes:
       - bookrec_data:/var/lib/postgresql/data
       - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookrec -d bookrec"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./server
+    container_name: bookrec-api
+    env_file: ./server/.env
+    environment:
+      PORT: "4000"
+      DATABASE_URL: postgresql://bookrec:bookrec@db:5432/bookrec
+    ports:
+      - "127.0.0.1:4000:4000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  client:
+    build:
+      context: ./client
+      args:
+        VITE_API_URL: http://localhost:4000/api
+    container_name: bookrec-client
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      - api
+
+  # Web page to browse the tables: http://localhost:8080
+  # (System: PostgreSQL, Server: db, Username: bookrec, Password: bookrec, Database: bookrec)
+  adminer:
+    image: adminer
+    container_name: bookrec-adminer
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - db
 
 volumes:
   bookrec_data:
