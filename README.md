@@ -143,7 +143,32 @@ queries, joins with `books` and `reviews`, and constraints (foreign keys, unique
 20% faster from the relational table. Write and update costs were not measured.
 Run it yourself: `python ml/benchmark.py`.
 
-### Optional: PostgreSQL in Docker
+### Optional: run the whole project with Docker
+
+One command starts the database, the API, the website and Adminer (a web page to browse the tables).
+Docker Desktop must be running. `server/.env` must exist (it holds `JWT_SECRET`); the
+database address inside Docker is set by `docker-compose.yml`.
+
+```bash
+docker compose up -d --build   # build the images and start 4 containers
+docker compose ps              # all four should be "Up"
+```
+
+| Container | What it is | Address |
+|---|---|---|
+| `bookrec-client` | React website | http://localhost:5173 |
+| `bookrec-api` | Express API | http://localhost:4000/api/health |
+| `bookrec-adminer` | Table browser | http://localhost:8080 |
+| `bookrec-db` | PostgreSQL 16 | localhost:5433 |
+
+Adminer login: System `PostgreSQL`, Server `db`, Username `bookrec`, Password `bookrec`, Database `bookrec`.
+The user and password are for local development only.
+
+On a new (empty) Docker database, load the data and train the model once (see the next section
+for the commands). Stop everything with `docker compose down` (data is kept) or
+`docker compose down -v` (data is deleted).
+
+### Optional: PostgreSQL in Docker (database only)
 
 Instead of installing PostgreSQL locally, the database can run in a Docker container
 (tested with Docker 28.3.2). The schema is loaded automatically the first time the

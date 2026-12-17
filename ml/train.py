@@ -19,7 +19,7 @@ TOP_K = 50           # similar books stored for each book
 EVAL_K = 10          # Precision@10 and Recall@10
 LIKE_THRESHOLD = 4   # a rating >= 4 means "the user liked this book"
 
-
+#read with sql from db
 def load_data(conn):
     """Read all ratings and all book ids from the database."""
     with conn.cursor() as cur:
@@ -31,14 +31,14 @@ def load_data(conn):
         book_ids = [row[0] for row in cur.fetchall()]
     return ratings, book_ids
 
-
+#20 randomly,model dont see them
 def split_train_test(ratings):
     """Hide about 20% of the ratings. The model must never see them while training."""
     rng = np.random.default_rng(42)
     is_test = rng.random(len(ratings)) < 0.2
     return ratings[~is_test], ratings[is_test]
 
-
+#row user,column books
 def build_matrix(ratings, book_ids):
     """Table of users (rows) x books (columns). A cell is the rating, or 0 if not rated."""
     book_index = {book_id: i for i, book_id in enumerate(book_ids)}
@@ -49,7 +49,7 @@ def build_matrix(ratings, book_ids):
         shape=(len(user_keys), len(book_ids)),
     )
 
-
+#compute cosine similarity between books most similar 50 books
 def compute_similar_books(matrix, book_ids):
     """For every book, find the TOP_K most similar books using cosine similarity."""
     similarity = cosine_similarity(matrix.T.tocsr())  # books x books
@@ -65,7 +65,7 @@ def compute_similar_books(matrix, book_ids):
         ]
     return similar
 
-
+#evaluate the model
 def evaluate(train, test, similar):
     """Average Precision@10 and Recall@10 over users, using only the hidden test ratings."""
     seen = train.groupby("user_key")["book_id"].apply(set)
@@ -91,7 +91,7 @@ def evaluate(train, test, similar):
 
     return float(np.mean(precisions)), float(np.mean(recalls)), len(precisions)
 
-
+#save the similar books to db as jsonb
 def save_similar_books(conn, similar):
     with conn.cursor() as cur:
         cur.executemany(
@@ -99,7 +99,7 @@ def save_similar_books(conn, similar):
             [(Jsonb(items), book_id) for book_id, items in similar.items()],
         )
 
-
+#save the model run to db
 def save_model_run(conn, precision, recall, train_count, millis):
     with conn.cursor() as cur:
         cur.execute(
