@@ -42,9 +42,10 @@ Full definition: [`database/schema.sql`](database/schema.sql).
 |---|---|
 | Node.js | 26.10 |
 | PostgreSQL | 16.16 |
-| Python | 3.9 |
+| Python | 3.12 |
 | Express | 5 |
 | React / Vite | 19 / 8 |
+| Docker Desktop (optional) | 28.3 |
 
 ## Setup
 
@@ -143,7 +144,9 @@ queries, joins with `books` and `reviews`, and constraints (foreign keys, unique
 20% faster from the relational table. Write and update costs were not measured.
 Run it yourself: `python ml/benchmark.py`.
 
-### Optional: run the whole project with Docker
+## Docker (optional)
+
+### Run the whole project
 
 One command starts the database, the API, the website and Adminer (a web page to browse the tables).
 Docker Desktop must be running. `server/.env` must exist (it holds `JWT_SECRET`); the
@@ -164,11 +167,11 @@ docker compose ps              # all four should be "Up"
 Adminer login: System `PostgreSQL`, Server `db`, Username `bookrec`, Password `bookrec`, Database `bookrec`.
 The user and password are for local development only.
 
-On a new (empty) Docker database, load the data and train the model once (see the next section
-for the commands). Stop everything with `docker compose down` (data is kept) or
+On a new (empty) Docker database, load the data and train the model once (see *Database only*
+below for the commands). Stop everything with `docker compose down` (data is kept) or
 `docker compose down -v` (data is deleted).
 
-### Optional: PostgreSQL in Docker (database only)
+### Database only
 
 Instead of installing PostgreSQL locally, the database can run in a Docker container
 (tested with Docker 28.3.2). The schema is loaded automatically the first time the
