@@ -7,7 +7,10 @@ const router = Router();
 
 // Create the "ticket" that the user sends with later requests
 function createToken(user) {
-  return jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: "7d" });
+  return jwt.sign({ id: user.id }, process.env.JWT_SECRET, {
+    algorithm: "HS256",
+    expiresIn: "7d",
+  });
 }
 
 // POST /api/auth/register
