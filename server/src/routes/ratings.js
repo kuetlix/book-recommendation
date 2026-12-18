@@ -58,7 +58,6 @@ router.post("/", async (req, res, next) => {
     );
 
     await updateBookStats(bookId);
-        await updateBookStats(bookId);
     await refreshRecommendations(req.user.id).catch(console.error);
     res.status(201).json(result.rows[0]);
   } catch (err) {
@@ -94,7 +93,7 @@ router.put("/:id", async (req, res, next) => {
     }
 
     await updateBookStats(result.rows[0].bookId);
-        await updateBookStats(result.rows[0].bookId);
+      
     await refreshRecommendations(req.user.id).catch(console.error);
     res.json(result.rows[0]);
   } catch (err) {
@@ -120,7 +119,7 @@ router.delete("/:id", async (req, res, next) => {
     }
 
     await updateBookStats(result.rows[0].book_id);
-        await updateBookStats(result.rows[0].book_id);
+    
     await refreshRecommendations(req.user.id).catch(console.error);
     res.status(204).end();
   } catch (err) {
