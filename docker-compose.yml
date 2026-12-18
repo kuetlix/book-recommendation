@@ -6,8 +6,9 @@ services:
     container_name: bookrec-db
     environment:
       POSTGRES_USER: bookrec
-      POSTGRES_PASSWORD: bookrec
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: bookrec
+    
     ports:
       - "127.0.0.1:5433:5432"   # 5433 on the host, so it does not clash with a local PostgreSQL on 5432
     volumes:
@@ -25,7 +26,7 @@ services:
     env_file: ./server/.env
     environment:
       PORT: "4000"
-      DATABASE_URL: postgresql://bookrec:bookrec@db:5432/bookrec
+      DATABASE_URL: postgresql://bookrec:${POSTGRES_PASSWORD}@db:5432/bookrec
     ports:
       - "127.0.0.1:4000:4000"
     depends_on:
@@ -44,7 +45,6 @@ services:
       - api
 
   # Web page to browse the tables: http://localhost:8080
-  # (System: PostgreSQL, Server: db, Username: bookrec, Password: bookrec, Database: bookrec)
   adminer:
     image: adminer
     container_name: bookrec-adminer

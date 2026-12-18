@@ -150,8 +150,12 @@ Run it yourself: `python ml/benchmark.py`.
 ### Run the whole project
 
 One command starts the database, the API, the website and Adminer (a web page to browse the tables).
-Docker Desktop must be running. `server/.env` must exist (it holds `JWT_SECRET`); the
-database address inside Docker is set by `docker-compose.yml`.
+Docker Desktop must be running. Two files must exist first:
+
+- `server/.env` (copy `server/.env.example`; it holds `JWT_SECRET`)
+- `.env` in the project root (copy `.env.example`; set `POSTGRES_PASSWORD`, letters and digits only)
+
+The database address inside Docker is set by `docker-compose.yml`.
 
 ```bash
 docker compose up -d --build   # build the images and start 4 containers
@@ -165,8 +169,8 @@ docker compose ps              # all four should be "Up"
 | `bookrec-adminer` | Table browser | http://localhost:8080 |
 | `bookrec-db` | PostgreSQL 16 | localhost:5433 |
 
-Adminer login: System `PostgreSQL`, Server `db`, Username `bookrec`, Password `bookrec`, Database `bookrec`.
-The user and password are for local development only.
+Adminer login: System `PostgreSQL`, Server `db`, Username `bookrec`, Password: the value of
+`POSTGRES_PASSWORD` in `.env`, Database `bookrec`.
 
 On a new (empty) Docker database, load the data and train the model once (see *Database only*
 below for the commands). Stop everything with `docker compose down` (data is kept) or
@@ -177,7 +181,7 @@ below for the commands). Stop everything with `docker compose down` (data is kep
 Instead of installing PostgreSQL locally, the database can run in a Docker container
 (tested with Docker 28.3.2). The schema is loaded automatically the first time the
 container starts. The container uses port 5433 on the host, so it does not clash with
-a local PostgreSQL on port 5432.
+a local PostgreSQL on port 5432. Create the root `.env` file first (see above).
 
 ```bash
 docker compose up -d db     # start only PostgreSQL 16 (container: bookrec-db)
@@ -188,14 +192,15 @@ docker exec -it bookrec-db psql -U bookrec -d bookrec -c "\dt"   # list the tabl
 Load the data and train the model against the Docker database (step 3 above, with a different `DATABASE_URL`):
 
 ```bash
-export DATABASE_URL="postgresql://bookrec:bookrec@localhost:5433/bookrec"
+source .env                # loads POSTGRES_PASSWORD from the root .env file
+export DATABASE_URL="postgresql://bookrec:$POSTGRES_PASSWORD@localhost:5433/bookrec"
 source ml/venv/bin/activate
 python ml/seed.py
 python ml/train.py
 ```
 
 To let the API use this database, set the same `DATABASE_URL` in `server/.env`.
-The user and password (`bookrec`) are for local development only.
+The password is kept in the root `.env` file, which is not committed.
 
 ```bash
 docker compose down         # stop the container (the data is kept)
