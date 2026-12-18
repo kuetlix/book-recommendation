@@ -1,7 +1,8 @@
 # Book Recommendation: A Full-Stack Platform Based on User Ratings
 
 Web Programming 2026 final project and Database & Machine Learning Integration project.
-**Author:** Kübra Etli (student no. 230408003)
+**Author:** Kübra Etli (student no. 230408003)<br>
+**Repository:** https://github.com/kuetlix/book-recommendation
 
 Users browse and filter 3,000 books, rate and review them, and get personalized
 recommendations. Recommendations come from an item-based collaborative filtering model
@@ -90,7 +91,7 @@ Check: `curl http://localhost:4000/api/health` → `{"status":"ok","books":3000}
 **5. Client**
 
 ```bash
-cd client
+cd ../client              # from server/ back to the project root, then into client/
 cp .env.example .env      # VITE_API_URL=http://localhost:4000/api
 npm install
 npm run dev               # http://localhost:5173
@@ -179,7 +180,7 @@ container starts. The container uses port 5433 on the host, so it does not clash
 a local PostgreSQL on port 5432.
 
 ```bash
-docker compose up -d        # start PostgreSQL 16 (container: bookrec-db)
+docker compose up -d db     # start only PostgreSQL 16 (container: bookrec-db)
 docker compose ps           # check that the container is running
 docker exec -it bookrec-db psql -U bookrec -d bookrec -c "\dt"   # list the tables
 ```
